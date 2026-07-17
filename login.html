@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login – Rannade Buildmart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'Inter', sans-serif; }
+
+    .page { display: flex; height: 100vh; overflow: hidden; }
+
+    /* ── LEFT IMAGE ── */
+    .left {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.07);
+      transition: opacity 1s ease, transform 7s ease;
+    }
+    .bg-slide.on { opacity: 1; transform: scale(1); }
+    .bg-slide:nth-child(1) { background-image: url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?w=1200&auto=compress'); }
+    .bg-slide:nth-child(2) { background-image: url('https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?w=1200&auto=compress'); }
+    .bg-slide:nth-child(3) { background-image: url('https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg?w=1200&auto=compress'); }
+    .bg-slide:nth-child(4) { background-image: url('https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?w=1200&auto=compress'); }
+
+    .left-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.1) 100%);
+      z-index: 2;
+    }
+    .left-content {
+      position: absolute;
+      bottom: 3.5rem; left: 3rem; right: 3rem;
+      z-index: 3; color: #fff;
+    }
+    .left-content .brand {
+      display: inline-block;
+      background: #c8a96e;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .left-content h2 {
+      font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+    .left-content p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.72);
+      animation: fadeUp 0.8s ease 0.5s both;
+    }
+    .slide-dots {
+      position: absolute;
+      right: 1.5rem; top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .sdot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      cursor: pointer;
+      transition: background 0.3s, height 0.3s, border-radius 0.3s;
+    }
+    .sdot.on { background: #c8a96e; height: 20px; border-radius: 3px; }
+
+    /* ── RIGHT FORM ── */
+    .right {
+      width: 460px;
+      min-width: 340px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2.5rem 3rem;
+      overflow-y: auto;
+      animation: slideIn 0.6s ease both;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #aaa;
+      text-decoration: none;
+      font-size: 0.8rem;
+      margin-bottom: 2rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #c8a96e; }
+
+    .logo-box {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 1.6rem;
+    }
+    .form-head h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 0.3rem;
+      animation: slideIn 0.5s ease 0.1s both;
+    }
+    .form-head p {
+      color: #999;
+      font-size: 0.85rem;
+      margin-bottom: 1.8rem;
+      animation: slideIn 0.5s ease 0.2s both;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #f0f0f0;
+      margin-bottom: 1.6rem;
+      animation: slideIn 0.5s ease 0.25s both;
+    }
+    .tab {
+      background: none; border: none;
+      padding: 0.6rem 1.4rem 0.6rem 0;
+      font-size: 0.85rem; font-weight: 600;
+      color: #bbb; cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      font-family: inherit;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab.on { color: #1a1a1a; border-bottom-color: #c8a96e; }
+
+    /* Panels */
+    .panel { display: none; }
+    .panel.on { display: block; }
+
+    /* Fields */
+    .f { margin-bottom: 1rem; }
+    .f label {
+      display: block;
+      font-size: 0.72rem; font-weight: 600;
+      color: #666; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    .f input {
+      width: 100%;
+      border: 1.5px solid #e8e8e8;
+      padding: 0.72rem 0.9rem;
+      font-size: 0.88rem; font-family: inherit;
+      color: #1a1a1a; outline: none;
+      background: #fafafa;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .f input:focus {
+      border-color: #c8a96e;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(200,169,110,0.1);
+    }
+    .frow {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 1.2rem;
+    }
+    .chk { display: flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; color: #666; cursor: pointer; }
+    .chk input { width: 14px; height: 14px; accent-color: #c8a96e; }
+    .fgt { font-size: 0.8rem; color: #c8a96e; text-decoration: none; }
+    .fgt:hover { text-decoration: underline; }
+
+    .emsg { font-size: 0.8rem; margin-bottom: 0.8rem; min-height: 1.1rem; }
+    .emsg.err { color: #e53e3e; }
+    .emsg.ok  { color: #22a55a; }
+
+    .sbtn {
+      width: 100%;
+      background: #c8a96e; color: #fff;
+      border: none; padding: 0.88rem;
+      font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.1em; cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .sbtn:hover { background: #b8944e; transform: translateY(-1px); }
+    .sbtn:disabled { background: #d4c0a0; cursor: not-allowed; transform: none; }
+
+    .divider {
+      display: flex; align-items: center;
+      gap: 0.8rem; margin: 1.2rem 0;
+      font-size: 0.75rem; color: #ccc;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: #eee;
+    }
+
+    .fnote { text-align: center; font-size: 0.8rem; color: #aaa; margin-top: 1.2rem; }
+    .fnote a { color: #c8a96e; text-decoration: none; font-weight: 600; }
+    .fnote a:hover { text-decoration: underline; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(22px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (max-width: 720px) {
+      .left { display: none; }
+      .right { width: 100%; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- LEFT: Image Slider -->
+  <div class="left">
+    <div class="bg-slide on"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="left-overlay"></div>
+    <div class="left-content">
+      <div class="brand">RANNADE BUILDMART</div>
+      <h2>Design Spaces<br>You'll Love</h2>
+      <p>Premium building materials for every dream space.</p>
+    </div>
+    <div class="slide-dots" id="slideDots"></div>
+  </div>
+
+  <!-- RIGHT: Form -->
+  <div class="right">
+    <a href="index.html" class="back-link">&#8592; Back to Home</a>
+
+    <div class="logo-box">RANNADE</div>
+
+    <div class="form-head">
+      <h1>Welcome Back</h1>
+      <p>Sign in to your account to continue</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-tab="login">Sign In</button>
+      <button class="tab" data-tab="reg">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="panel on" id="loginPanel">
+      <form id="loginForm">
+        <div class="f">
+          <label>Email Address</label>
+          <input type="email" id="lEmail" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="f">
+          <label>Password</label>
+          <input type="password" id="lPass" placeholder="Enter your password">
+        </div>
+        <div class="frow">
+          <label class="chk"><input type="checkbox"> Remember me</label>
+          <a href="#" class="fgt">Forgot password?</a>
+        </div>
+        <div class="emsg err" id="lErr"></div>
+        <button class="sbtn" id="lBtn" type="submit">SIGN IN &rarr;</button>
+      </form>
+      <div class="divider">or</div>
+      <p class="fnote">No account? <a href="#" data-tab="reg" class="sw">Register here</a></p>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="panel" id="regPanel">
+      <form id="regForm">
+        <div class="f">
+          <label>Full Name</label>
+          <input type="text" id="rName" placeholder="Your full name">
+        </div>
+        <div class="f">
+          <label>Email Address</label>
+          <input type="email" id="rEmail" placeholder="you@example.com">
+        </div>
+        <div class="f">
+          <label>Phone Number</label>
+          <input type="tel" id="rPhone" placeholder="+91 98765 43210">
+        </div>
+        <div class="f">
+          <label>Password</label>
+          <input type="password" id="rPass" placeholder="Min. 6 characters">
+        </div>
+        <div class="emsg err" id="rErr"></div>
+        <div class="emsg ok"  id="rOk"></div>
+        <button class="sbtn" id="rBtn" type="submit">CREATE ACCOUNT &rarr;</button>
+      </form>
+      <p class="fnote">Already registered? <a href="#" data-tab="login" class="sw">Sign in</a></p>
+    </div>
+  </div>
+
+</div>
+<script>
+  // Image slider
+  const slides = document.querySelectorAll('.bg-slide');
+  const dotsEl = document.getElementById('slideDots');
+  let cur = 0;
+  slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'sdot' + (i===0?' on':'');
+    d.onclick = () => go(i);
+    dotsEl.appendChild(d);
+  });
+  function go(n) {
+    slides[cur].classList.remove('on');
+    document.querySelectorAll('.sdot')[cur].classList.remove('on');
+    cur = (n+slides.length)%slides.length;
+    slides[cur].classList.add('on');
+    document.querySelectorAll('.sdot')[cur].classList.add('on');
+  }
+  setInterval(()=>go(cur+1), 4000);
+
+  // Tab switching
+  function switchTab(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab===name));
+    document.getElementById('loginPanel').classList.toggle('on', name==='login');
+    document.getElementById('regPanel').classList.toggle('on', name==='reg');
+  }
+  document.querySelectorAll('.tab, .sw').forEach(el =>
+    el.addEventListener('click', e => { e.preventDefault(); switchTab(el.dataset.tab); })
+  );
+
+  // Login
+  document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = document.getElementById('lEmail').value.trim();
+    const pass  = document.getElementById('lPass').value;
+    const err   = document.getElementById('lErr');
+    const btn   = document.getElementById('lBtn');
+    err.textContent = '';
+    if (!email || !/\S+@\S+\.\S+/.test(email)) { err.textContent = 'Enter a valid email.'; return; }
+    if (pass.length < 6) { err.textContent = 'Password must be at least 6 characters.'; return; }
+    btn.disabled = true; btn.textContent = 'Signing in...';
+    setTimeout(() => {
+      sessionStorage.setItem('rb_user', JSON.stringify({ email, name: email.split('@')[0] }));
+      const redir = new URLSearchParams(window.location.search).get('redirect') || 'index.html';
+      window.location.href = redir;
+    }, 1000);
+  });
+
+  // Register
+  document.getElementById('regForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name  = document.getElementById('rName').value.trim();
+    const email = document.getElementById('rEmail').value.trim();
+    const phone = document.getElementById('rPhone').value.trim();
+    const pass  = document.getElementById('rPass').value;
+    const err   = document.getElementById('rErr');
+    const ok    = document.getElementById('rOk');
+    const btn   = document.getElementById('rBtn');
+    err.textContent = ''; ok.textContent = '';
+    if (!name)  { err.textContent = 'Enter your name.'; return; }
+    if (!email || !/\S+@\S+\.\S+/.test(email)) { err.textContent = 'Enter a valid email.'; return; }
+    if (!phone) { err.textContent = 'Enter your phone number.'; return; }
+    if (pass.length < 6) { err.textContent = 'Password min 6 characters.'; return; }
+    btn.disabled = true; btn.textContent = 'Creating account...';
+    setTimeout(() => {
+      btn.disabled = false; btn.innerHTML = 'CREATE ACCOUNT &rarr;';
+      ok.textContent = '✓ Account created! Please sign in.';
+      setTimeout(() => switchTab('login'), 1500);
+    }, 1200);
+  });
+</script>
+</body>
+</html>

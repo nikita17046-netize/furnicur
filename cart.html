@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - RANNADE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-wrapper"><div class="logo-icon"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 21V9h6v12"></path></svg></div><div class="logo-text"><span class="logo-main">RANNADE</span><span class="logo-sub">BUILDMART</span></div></div>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="products.html">PRODUCTS</a>
+      <a href="products.html#tiles">TILES</a>
+      <a href="products.html#marble">MARBLE</a>
+      <a href="index.html#contact">REACH OUT</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Search -->
+      <div class="nav-search-wrapper" id="navSearchWrapper">
+        <button class="nav-search-toggle" id="navSearchToggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <div class="nav-search-bar" id="navSearchBar">
+          <input type="text" class="nav-search-input" id="navSearchInput" placeholder="Search products..." autocomplete="off">
+          <button class="nav-search-submit" id="navSearchSubmit" aria-label="Go">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+          <button class="nav-search-close" id="navSearchClose" aria-label="Close">&#10005;</button>
+        </div>
+      </div>
+      <a href="cart.html" class="cart-icon active" aria-label="Cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span class="cart-badge" id="cartCount" style="display: none;">0</span>
+      </a>
+      <button class="icon-btn" onclick="window.location.href='login.html'">&#128100; <span class="login-text">LOGIN</span></button>
+      <a href="index.html#contact" class="catalogue-btn">GENERATE CATALOGUE</a>
+      <div class="hamburger" id="hamburger">&#9776;</div>
+    </div>
+  </header>
+
+  <main style="min-height: 80vh; padding: 120px 5vw 5rem;">
+    <h1 style="font-size: 2.5rem; text-align: center; margin-bottom: 3rem;">Your Shopping Cart</h1>
+    
+    <div id="cartContent" style="max-width: 1000px; margin: 0 auto; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+      <!-- Populated by JS -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>&copy; 2026 RANNADE. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', renderCart);
+
+    function renderCart() {
+      const container = document.getElementById('cartContent');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 3rem 0;">
+            <h2 style="color: #666; margin-bottom: 1.5rem;">Your cart is empty.</h2>
+            <a href="index.html#products" class="add-to-cart-btn" style="text-decoration: none; display: inline-block;">Browse Products</a>
+          </div>
+        `;
+        return;
+      }
+
+      let html = `<table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+          <tr style="border-bottom: 2px solid #eee;">
+            <th style="padding: 1rem 0;">Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      cart.forEach(item => {
+        html += `
+          <tr style="border-bottom: 1px solid #eee;">
+            <td style="padding: 1.5rem 0; display: flex; align-items: center; gap: 1rem;">
+              <img src="${item.image}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+              <a href="product-details.html?id=${item.id}" style="text-decoration: none; color: #111; font-weight: 500;">${item.name}</a>
+            </td>
+            <td style="font-weight: 500;">$${item.price}</td>
+            <td>
+              <input type="number" value="${item.quantity}" min="1" 
+                style="width: 60px; padding: 0.5rem; text-align: center; border: 1px solid #ddd; border-radius: 4px;"
+                onchange="updateItemQty(${item.id}, this.value)">
+            </td>
+            <td style="font-weight: 600;">$${item.price * item.quantity}</td>
+            <td style="text-align: right;">
+              <button onclick="removeItem(${item.id})" style="background: none; border: none; color: red; cursor: pointer; font-size: 1.2rem;">&times;</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      html += `
+        </tbody>
+      </table>
+      
+      <div style="margin-top: 3rem; display: flex; justify-content: flex-end;">
+        <div style="width: 300px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 1.1rem;">
+            <span>Subtotal:</span>
+            <strong>$${getCartTotal()}</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 1.1rem; border-bottom: 1px solid #eee; padding-bottom: 1rem;">
+            <span>Shipping:</span>
+            <strong>Free</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; font-size: 1.5rem;">
+            <span>Total:</span>
+            <strong>$${getCartTotal()}</strong>
+          </div>
+          <a href="checkout.html" class="add-to-cart-btn" style="display: block; text-align: center; text-decoration: none; font-size: 1.1rem; padding: 1rem;">Proceed to Checkout</a>
+        </div>
+      </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function updateItemQty(id, qty) {
+      updateQuantity(id, qty);
+      renderCart();
+    }
+
+    function removeItem(id) {
+      removeFromCart(id);
+      renderCart();
+    }
+  </script>
+</body>
+</html>

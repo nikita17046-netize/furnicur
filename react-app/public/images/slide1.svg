@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="wall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4c5b0"/>
+      <stop offset="100%" style="stop-color:#b8a898"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8a7060"/>
+      <stop offset="100%" style="stop-color:#6a5040"/>
+    </linearGradient>
+    <linearGradient id="sofa" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#c8b090"/>
+      <stop offset="100%" style="stop-color:#a89070"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fff8e8;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#fff8e8;stop-opacity:0"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#000;stop-opacity:0"/>
+      <stop offset="100%" style="stop-color:#000;stop-opacity:0.5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background wall -->
+  <rect width="1600" height="900" fill="url(#wall)"/>
+
+  <!-- Ceiling -->
+  <rect y="0" width="1600" height="120" fill="#e8ddd0"/>
+
+  <!-- Floor -->
+  <rect y="650" width="1600" height="250" fill="url(#floor)"/>
+  <!-- Floor tiles lines -->
+  <line x1="0" y1="650" x2="1600" y2="650" stroke="#7a6050" stroke-width="2"/>
+  <line x1="200" y1="650" x2="200" y2="900" stroke="#7a6050" stroke-width="1" opacity="0.5"/>
+  <line x1="400" y1="650" x2="400" y2="900" stroke="#7a6050" stroke-width="1" opacity="0.5"/>
+  <line x1="600" y1="650" x2="600" y2="900" stroke="#7a6050" stroke-width="1" opacity="0.5"/>
+  <line x1="800" y1="650" x2="800" y2="900" stroke="#7a6050" stroke-width="1" opacity="0.5"/>
+  <line x1="1000" y1="650" x2="1000" y2="900" stroke="#7a6050" stroke-width="1" opacity="0.5"/>
+  <line x1="1200" y1="650" x2="1200" y2="900" stroke="#7a6050" stroke-width="1" opacity="0.5"/>
+  <line x1="1400" y1="650" x2="1400" y2="900" stroke="#7a6050" stroke-width="1" opacity="0.5"/>
+  <line x1="0" y1="730" x2="1600" y2="730" stroke="#7a6050" stroke-width="1" opacity="0.4"/>
+  <line x1="0" y1="800" x2="1600" y2="800" stroke="#7a6050" stroke-width="1" opacity="0.3"/>
+
+  <!-- Large window with light -->
+  <rect x="500" y="120" width="600" height="500" fill="#c8dce8" opacity="0.6"/>
+  <rect x="500" y="120" width="600" height="500" fill="url(#light)"/>
+  <!-- Window frame -->
+  <rect x="500" y="120" width="10" height="500" fill="#c0b0a0"/>
+  <rect x="1090" y="120" width="10" height="500" fill="#c0b0a0"/>
+  <rect x="500" y="120" width="600" height="10" fill="#c0b0a0"/>
+  <rect x="790" y="120" width="10" height="500" fill="#c0b0a0" opacity="0.7"/>
+  <rect x="500" y="360" width="600" height="8" fill="#c0b0a0" opacity="0.7"/>
+
+  <!-- Curtains -->
+  <path d="M500,120 Q470,300 490,620 L500,620 L500,120" fill="#c8b898" opacity="0.9"/>
+  <path d="M1100,120 Q1130,300 1110,620 L1100,620 L1100,120" fill="#c8b898" opacity="0.9"/>
+
+  <!-- Sofa -->
+  <rect x="350" y="520" width="900" height="30" rx="5" fill="#b09878"/>
+  <!-- Sofa seat -->
+  <rect x="360" y="480" width="880" height="50" rx="8" fill="url(#sofa)"/>
+  <!-- Sofa back -->
+  <rect x="350" y="390" width="900" height="100" rx="8" fill="#c8b090"/>
+  <!-- Sofa arms -->
+  <rect x="350" y="400" width="60" height="130" rx="5" fill="#b8a080"/>
+  <rect x="1190" y="400" width="60" height="130" rx="5" fill="#b8a080"/>
+  <!-- Sofa cushions -->
+  <rect x="380" y="400" width="200" height="80" rx="6" fill="#d4c0a0" opacity="0.8"/>
+  <rect x="600" y="400" width="200" height="80" rx="6" fill="#d4c0a0" opacity="0.8"/>
+  <rect x="820" y="400" width="200" height="80" rx="6" fill="#d4c0a0" opacity="0.8"/>
+  <rect x="1040" y="400" width="140" height="80" rx="6" fill="#d4c0a0" opacity="0.8"/>
+  <!-- Sofa seat cushions -->
+  <rect x="380" y="483" width="200" height="44" rx="4" fill="#c0aa88" opacity="0.9"/>
+  <rect x="600" y="483" width="200" height="44" rx="4" fill="#c0aa88" opacity="0.9"/>
+  <rect x="820" y="483" width="200" height="44" rx="4" fill="#c0aa88" opacity="0.9"/>
+  <rect x="1040" y="483" width="140" height="44" rx="4" fill="#c0aa88" opacity="0.9"/>
+
+  <!-- Coffee table -->
+  <rect x="620" y="590" width="360" height="12" rx="3" fill="#8a7060"/>
+  <rect x="640" y="602" width="8" height="50" fill="#7a6050"/>
+  <rect x="960" y="602" width="8" height="50" fill="#7a6050"/>
+  <rect x="720" y="602" width="8" height="50" fill="#7a6050"/>
+  <rect x="880" y="602" width="8" height="50" fill="#7a6050"/>
+
+  <!-- Decorative vase on table -->
+  <ellipse cx="800" cy="590" rx="18" ry="6" fill="#a09080"/>
+  <path d="M790,590 Q785,555 792,540 Q800,530 808,540 Q815,555 810,590" fill="#b0a090"/>
+
+  <!-- Side lamp -->
+  <rect x="248" y="500" width="4" height="150" fill="#a09080"/>
+  <path d="M220,500 Q250,450 280,500 Z" fill="#f0e8d0" opacity="0.9"/>
+  <ellipse cx="250" cy="500" rx="30" ry="8" fill="#e8e0d0" opacity="0.6"/>
+
+  <!-- Wall art / painting -->
+  <rect x="150" y="180" width="260" height="200" fill="#e8e0d4" rx="3"/>
+  <rect x="155" y="185" width="250" height="190" fill="#d4c8b8"/>
+  <ellipse cx="280" cy="280" rx="80" ry="60" fill="#c8b8a0" opacity="0.6"/>
+  <rect x="155" y="185" width="250" height="190" fill="none" stroke="#b0a090" stroke-width="6"/>
+
+  <!-- Plant -->
+  <rect x="1350" y="480" width="20" height="170" fill="#6a5040"/>
+  <ellipse cx="1360" cy="420" rx="70" ry="80" fill="#5a8050" opacity="0.85"/>
+  <ellipse cx="1320" cy="450" rx="45" ry="55" fill="#6a9060" opacity="0.8"/>
+  <ellipse cx="1400" cy="440" rx="50" ry="60" fill="#5a8050" opacity="0.75"/>
+  <rect x="1330" y="640" width="60" height="40" rx="3" fill="#8a7060"/>
+
+  <!-- Ceiling light -->
+  <ellipse cx="800" cy="120" rx="100" ry="15" fill="#f8f0e0" opacity="0.5"/>
+  <rect x="795" y="80" width="10" height="40" fill="#d0c8b8"/>
+  <ellipse cx="800" cy="80" rx="30" ry="20" fill="#f8f0e0" opacity="0.8"/>
+
+  <!-- Overall shadow at bottom -->
+  <rect y="0" width="1600" height="900" fill="url(#shadow)"/>
+
+  <!-- Subtle vignette -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+    <stop offset="0%" style="stop-color:#000;stop-opacity:0"/>
+    <stop offset="100%" style="stop-color:#000;stop-opacity:0.45"/>
+  </radialGradient>
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>

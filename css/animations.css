@@ -1,0 +1,31 @@
+/* Scroll reveal handled via data-animate in main.js */
+/* Extra keyframes for specific effects */
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes counterUp {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Typing cursor blink on hero title */
+@keyframes blink {
+  0%, 100% { border-right-color: #c8a96e; }
+  50%       { border-right-color: transparent; }
+}
+
+/* Subtle float for tile mockups */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+.tile-mockup:nth-child(1) { animation: float 4s ease-in-out infinite; }
+.tile-mockup:nth-child(2) { animation: float 4s ease-in-out 0.6s infinite; }
+.tile-mockup:nth-child(3) { animation: float 4s ease-in-out 1.2s infinite; }
+
+/* Page transition fade-in */
+body { animation: fadeSlideUp 0.5s ease forwards; }

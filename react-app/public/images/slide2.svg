@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="marbleWall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8e4de"/>
+      <stop offset="50%" style="stop-color:#d8d0c4"/>
+      <stop offset="100%" style="stop-color:#c8beb0"/>
+    </linearGradient>
+    <linearGradient id="marbleFloor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0ece4"/>
+      <stop offset="100%" style="stop-color:#d8d0c4"/>
+    </linearGradient>
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#000;stop-opacity:0"/>
+      <stop offset="100%" style="stop-color:#000;stop-opacity:0.55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Marble wall background -->
+  <rect width="1600" height="900" fill="url(#marbleWall)"/>
+
+  <!-- Marble veins on wall -->
+  <path d="M0,200 Q400,150 800,250 Q1200,350 1600,200" stroke="#c8c0b0" stroke-width="3" fill="none" opacity="0.5"/>
+  <path d="M0,400 Q300,350 700,420 Q1100,490 1600,380" stroke="#c0b8a8" stroke-width="2" fill="none" opacity="0.4"/>
+  <path d="M200,0 Q250,300 200,600" stroke="#b8b0a0" stroke-width="2" fill="none" opacity="0.35"/>
+  <path d="M900,0 Q950,400 880,900" stroke="#c0b8a8" stroke-width="1.5" fill="none" opacity="0.3"/>
+
+  <!-- Marble floor -->
+  <rect y="650" width="1600" height="250" fill="url(#marbleFloor)"/>
+  <!-- Floor marble veins -->
+  <path d="M0,700 Q400,680 800,720 Q1200,760 1600,700" stroke="#c8c0b0" stroke-width="2" fill="none" opacity="0.5"/>
+  <path d="M100,650 Q120,900 100,900" stroke="#d0c8b8" stroke-width="1" fill="none" opacity="0.4"/>
+  <path d="M500,650 Q520,900 500,900" stroke="#d0c8b8" stroke-width="1" fill="none" opacity="0.4"/>
+  <path d="M900,650 Q920,900 900,900" stroke="#d0c8b8" stroke-width="1" fill="none" opacity="0.4"/>
+  <path d="M1300,650 Q1320,900 1300,900" stroke="#d0c8b8" stroke-width="1" fill="none" opacity="0.4"/>
+
+  <!-- Floor line -->
+  <line x1="0" y1="650" x2="1600" y2="650" stroke="#c0b8a8" stroke-width="3"/>
+
+  <!-- Dark marble accent panels on wall -->
+  <rect x="0" y="150" width="300" height="480" fill="#2a2520" opacity="0.85"/>
+  <rect x="1300" y="150" width="300" height="480" fill="#2a2520" opacity="0.85"/>
+  <!-- Dark marble veins -->
+  <path d="M50,150 Q80,350 60,630" stroke="#3a3028" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M150,150 Q180,400 140,630" stroke="#3a3028" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+  <!-- Center fireplace / feature wall -->
+  <rect x="580" y="200" width="440" height="400" fill="#1e1c18"/>
+  <rect x="600" y="220" width="400" height="360" fill="#1a1814"/>
+  <!-- Fireplace opening -->
+  <rect x="650" y="380" width="300" height="200" rx="5" fill="#0a0808"/>
+  <!-- Fire effect -->
+  <path d="M720,580 Q730,520 750,490 Q760,540 770,490 Q785,520 800,480 Q815,520 830,490 Q840,540 850,490 Q870,520 880,580" fill="#c8621e" opacity="0.9"/>
+  <path d="M730,580 Q740,530 755,505 Q765,545 775,505 Q790,535 805,500 Q820,535 835,505 Q845,545 855,505 Q865,535 870,580" fill="#e87820" opacity="0.8"/>
+  <path d="M750,580 Q760,545 770,520 Q780,550 790,520 Q800,550 810,520 Q820,550 830,520 Q840,545 850,580" fill="#f0a030" opacity="0.7"/>
+  <!-- Fireplace mantel -->
+  <rect x="580" y="195" width="440" height="20" fill="#d4c8b8"/>
+  <rect x="570" y="205" width="460" height="10" fill="#c8bca8"/>
+
+  <!-- Decorative objects on mantel -->
+  <rect x="620" y="155" width="8" height="40" fill="#a09080"/>
+  <ellipse cx="624" cy="152" rx="12" ry="20" fill="#b0a090"/>
+  <rect x="970" y="155" width="8" height="40" fill="#a09080"/>
+  <ellipse cx="974" cy="152" rx="12" ry="20" fill="#b0a090"/>
+  <rect x="778" y="165" width="4" height="30" fill="#c8a96e"/>
+  <ellipse cx="780" cy="163" rx="8" ry="8" fill="#c8a96e"/>
+
+  <!-- Elegant chairs -->
+  <!-- Chair 1 -->
+  <rect x="180" y="520" width="180" height="15" rx="3" fill="#8a7060"/>
+  <rect x="190" y="460" width="160" height="65" rx="5" fill="#c0a888"/>
+  <rect x="180" y="380" width="180" height="90" rx="5" fill="#d4bca0"/>
+  <rect x="185" y="390" width="8" height="145" fill="#a09080"/>
+  <rect x="347" y="390" width="8" height="145" fill="#a09080"/>
+  <!-- Chair 2 -->
+  <rect x="1240" y="520" width="180" height="15" rx="3" fill="#8a7060"/>
+  <rect x="1250" y="460" width="160" height="65" rx="5" fill="#c0a888"/>
+  <rect x="1240" y="380" width="180" height="90" rx="5" fill="#d4bca0"/>
+  <rect x="1245" y="390" width="8" height="145" fill="#a09080"/>
+  <rect x="1407" y="390" width="8" height="145" fill="#a09080"/>
+
+  <!-- Side table -->
+  <rect x="740" y="605" width="120" height="8" rx="2" fill="#a09080"/>
+  <rect x="755" y="613" width="8" height="40" fill="#907870"/>
+  <rect x="857" y="613" width="8" height="40" fill="#907870"/>
+
+  <!-- Ceiling with molding -->
+  <rect y="0" width="1600" height="100" fill="#ece8e0"/>
+  <rect y="95" width="1600" height="8" fill="#d8d0c4"/>
+  <rect y="100" width="1600" height="4" fill="#e0d8cc"/>
+
+  <!-- Chandelier -->
+  <rect x="790" y="0" width="20" height="60" fill="#c8a96e"/>
+  <ellipse cx="800" cy="60" rx="80" ry="20" fill="#d4b878" opacity="0.9"/>
+  <ellipse cx="800" cy="60" rx="80" ry="20" fill="none" stroke="#c8a030" stroke-width="3"/>
+  <!-- Chandelier lights -->
+  <ellipse cx="740" cy="75" rx="5" ry="8" fill="#fff8d0" opacity="0.9"/>
+  <ellipse cx="770" cy="80" rx="5" ry="8" fill="#fff8d0" opacity="0.9"/>
+  <ellipse cx="800" cy="82" rx="5" ry="8" fill="#fff8d0" opacity="0.9"/>
+  <ellipse cx="830" cy="80" rx="5" ry="8" fill="#fff8d0" opacity="0.9"/>
+  <ellipse cx="860" cy="75" rx="5" ry="8" fill="#fff8d0" opacity="0.9"/>
+
+  <!-- Bottom shadow -->
+  <rect y="0" width="1600" height="900" fill="url(#darkGrad)"/>
+
+  <!-- Vignette -->
+  <radialGradient id="vig2" cx="50%" cy="50%" r="70%">
+    <stop offset="0%" style="stop-color:#000;stop-opacity:0"/>
+    <stop offset="100%" style="stop-color:#000;stop-opacity:0.5"/>
+  </radialGradient>
+  <rect width="1600" height="900" fill="url(#vig2)"/>
+</svg>

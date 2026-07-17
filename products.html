@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products – Rannade Buildmart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/animations.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <span>Premium Building Materials Since 2010</span>
+    <a href="products.html" class="topbar-btn">BROWSE PRODUCTS &#9776;</a>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="logo"><div class="logo-wrapper"><div class="logo-icon"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 21V9h6v12"></path></svg></div><div class="logo-text"><span class="logo-main">RANNADE</span><span class="logo-sub">BUILDMART</span></div></div></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="products.html" class="active">PRODUCTS</a>
+      <a href="products.html#tiles">TILES</a>
+      <a href="products.html#marble">MARBLE</a>
+      <a href="index.html#contact">REACH OUT</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Search -->
+      <div class="nav-search-wrapper" id="navSearchWrapper">
+        <button class="nav-search-toggle" id="navSearchToggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <div class="nav-search-bar" id="navSearchBar">
+          <input type="text" class="nav-search-input" id="navSearchInput" placeholder="Search products..." autocomplete="off">
+          <button class="nav-search-submit" id="navSearchSubmit" aria-label="Go">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+          <button class="nav-search-close" id="navSearchClose" aria-label="Close">&#10005;</button>
+        </div>
+      </div>
+      <button class="icon-btn" id="loginBtn" onclick="window.location.href='login.html'">&#128100; LOGIN</button>
+      <a href="index.html#contact" class="catalogue-btn">GENERATE CATALOGUE</a>
+      <div class="hamburger" id="hamburger">&#9776;</div>
+    </div>
+  </header>
+
+  <!-- Login Overlay -->
+  <div id="loginOverlay" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);align-items:center;justify-content:center;"></div>
+  <style>
+    #loginOverlay.open{display:flex!important}
+    .lo-wrap{display:flex;width:min(900px,95vw);height:min(580px,95vh);background:#fff;overflow:hidden;position:relative;animation:loIn .4s ease both}
+    @keyframes loIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+    .lo-img{flex:1;position:relative;overflow:hidden}
+    .lo-img-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.07);transition:opacity 1s ease,transform 7s ease}
+    .lo-img-slide.on{opacity:1;transform:scale(1)}
+    .lo-img-slide:nth-child(1){background-image:url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?w=900&auto=compress')}
+    .lo-img-slide:nth-child(2){background-image:url('https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?w=900&auto=compress')}
+    .lo-img-slide:nth-child(3){background-image:url('https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg?w=900&auto=compress')}
+    .lo-img-slide:nth-child(4){background-image:url('https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?w=900&auto=compress')}
+    .lo-img-dark{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,rgba(0,0,0,.15) 100%)}
+    .lo-img-text{position:absolute;bottom:2.5rem;left:2.5rem;color:#fff;z-index:2}
+    .lo-img-text .lo-brand{display:inline-block;background:#c8a96e;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.18em;padding:.28rem .7rem;margin-bottom:.9rem}
+    .lo-img-text h2{font-size:1.7rem;font-weight:700;line-height:1.2}
+    .lo-img-text p{font-size:.85rem;color:rgba(255,255,255,.75);margin-top:.4rem}
+    .lo-form{width:360px;min-width:300px;padding:2.5rem 2.2rem;overflow-y:auto;display:flex;flex-direction:column;justify-content:center}
+    .lo-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.2rem;cursor:pointer;color:#999;z-index:10;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+    .lo-close:hover{color:#1a1a1a}
+    .lo-logo{display:inline-block;background:#1a1a1a;color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.18em;padding:.3rem .8rem;margin-bottom:1.4rem}
+    .lo-form h2{font-size:1.5rem;font-weight:700;color:#1a1a1a;margin-bottom:.3rem}
+    .lo-sub{color:#999;font-size:.83rem;margin-bottom:1.5rem}
+    .lo-tabs{display:flex;border-bottom:2px solid #f0f0f0;margin-bottom:1.4rem}
+    .lo-tab{background:none;border:none;padding:.55rem 1.2rem .55rem 0;font-size:.82rem;font-weight:600;color:#bbb;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;font-family:inherit;transition:color .2s,border-color .2s}
+    .lo-tab.on{color:#1a1a1a;border-bottom-color:#c8a96e}
+    .lo-panel{display:none}.lo-panel.on{display:block}
+    .lo-f{margin-bottom:.9rem}
+    .lo-f label{display:block;font-size:.7rem;font-weight:600;color:#666;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.35rem}
+    .lo-f input{width:100%;border:1.5px solid #e8e8e8;padding:.65rem .85rem;font-size:.88rem;font-family:inherit;color:#1a1a1a;outline:none;background:#fafafa;transition:border-color .2s,box-shadow .2s}
+    .lo-f input:focus{border-color:#c8a96e;background:#fff;box-shadow:0 0 0 3px rgba(200,169,110,.1)}
+    .lo-frow{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+    .lo-chk{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:#666;cursor:pointer}
+    .lo-chk input{width:13px;height:13px;accent-color:#c8a96e}
+    .lo-fgt{font-size:.78rem;color:#c8a96e;text-decoration:none}
+    .lo-fgt:hover{text-decoration:underline}
+    .lo-err{font-size:.78rem;color:#e53e3e;min-height:1rem;margin-bottom:.6rem}
+    .lo-ok{font-size:.78rem;color:#22a55a;min-height:1rem;margin-bottom:.6rem}
+    .lo-btn{width:100%;background:#c8a96e;color:#fff;border:none;padding:.82rem;font-size:.85rem;font-weight:700;letter-spacing:.1em;cursor:pointer;font-family:inherit;transition:background .2s}
+    .lo-btn:hover{background:#b8944e}.lo-btn:disabled{background:#d4c0a0;cursor:not-allowed}
+    .lo-note{text-align:center;font-size:.78rem;color:#aaa;margin-top:1rem}
+    .lo-note a{color:#c8a96e;text-decoration:none;font-weight:600}
+    .lo-note a:hover{text-decoration:underline}
+    @media(max-width:640px){.lo-img{display:none}.lo-form{width:100%;padding:2rem 1.5rem}.lo-wrap{height:100vh}}
+  </style>
+  <script>
+  (function(){
+    const ov=document.getElementById('loginOverlay');
+    ov.innerHTML=`<div class="lo-wrap">
+      <div class="lo-img">
+        <div class="lo-img-slide on"></div><div class="lo-img-slide"></div>
+        <div class="lo-img-slide"></div><div class="lo-img-slide"></div>
+        <div class="lo-img-dark"></div>
+        <div class="lo-img-text"><div class="lo-brand">RANNADE BUILDMART</div><h2>Design Spaces<br>You'll Love</h2><p>Premium building materials for every dream.</p></div>
+      </div>
+      <div class="lo-form">
+        <button class="lo-close" onclick="document.getElementById('loginOverlay').classList.remove('open')">&#10005;</button>
+        <div class="lo-logo">RANNADE</div>
+        <h2>Welcome Back</h2><p class="lo-sub">Sign in to your account</p>
+        <div class="lo-tabs">
+          <button class="lo-tab on" data-t="signin">Sign In</button>
+          <button class="lo-tab" data-t="register">Register</button>
+        </div>
+        <div class="lo-panel on" id="loSignin">
+          <form id="loSigninForm">
+            <div class="lo-f"><label>Email</label><input type="email" id="loEmail" placeholder="you@example.com"></div>
+            <div class="lo-f"><label>Password</label><input type="password" id="loPass" placeholder="Enter password"></div>
+            <div class="lo-frow"><label class="lo-chk"><input type="checkbox"> Remember me</label><a href="#" class="lo-fgt">Forgot password?</a></div>
+            <div class="lo-err" id="loSigninErr"></div>
+            <button class="lo-btn" type="submit" id="loSigninBtn">SIGN IN &rarr;</button>
+          </form>
+          <p class="lo-note">No account? <a href="#" data-t="register" class="lo-sw">Register here</a></p>
+        </div>
+        <div class="lo-panel" id="loRegister">
+          <form id="loRegForm">
+            <div class="lo-f"><label>Full Name</label><input type="text" id="loRName" placeholder="Your name"></div>
+            <div class="lo-f"><label>Email</label><input type="email" id="loREmail" placeholder="you@example.com"></div>
+            <div class="lo-f"><label>Phone</label><input type="tel" id="loRPhone" placeholder="+91 98765 43210"></div>
+            <div class="lo-f"><label>Password</label><input type="password" id="loRPass" placeholder="Min. 6 characters"></div>
+            <div class="lo-err" id="loRegErr"></div><div class="lo-ok" id="loRegOk"></div>
+            <button class="lo-btn" type="submit" id="loRegBtn">CREATE ACCOUNT &rarr;</button>
+          </form>
+          <p class="lo-note">Have account? <a href="#" data-t="signin" class="lo-sw">Sign in</a></p>
+        </div>
+      </div>
+    </div>`;
+    ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('open');});
+    const imgs=ov.querySelectorAll('.lo-img-slide');
+    let ci=0;
+    setInterval(()=>{imgs[ci].classList.remove('on');ci=(ci+1)%imgs.length;imgs[ci].classList.add('on');},4000);
+    function loSwitch(t){
+      ov.querySelectorAll('.lo-tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+      document.getElementById('loSignin').classList.toggle('on',t==='signin');
+      document.getElementById('loRegister').classList.toggle('on',t==='register');
+    }
+    ov.querySelectorAll('.lo-tab,.lo-sw').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();loSwitch(el.dataset.t);}));
+    document.getElementById('loSigninForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const email=document.getElementById('loEmail').value.trim();
+      const pass=document.getElementById('loPass').value;
+      const err=document.getElementById('loSigninErr');
+      const btn=document.getElementById('loSigninBtn');
+      err.textContent='';
+      if(!email||!/\S+@\S+\.\S+/.test(email)){err.textContent='Enter a valid email.';return;}
+      if(pass.length<6){err.textContent='Password min 6 characters.';return;}
+      btn.disabled=true;btn.textContent='Signing in...';
+      setTimeout(()=>{
+        sessionStorage.setItem('rb_user',JSON.stringify({email,name:email.split('@')[0]}));
+        ov.classList.remove('open');
+        btn.disabled=false;btn.innerHTML='SIGN IN &rarr;';
+        const lb=document.getElementById('loginBtn');
+        if(lb){lb.innerHTML='&#10003; '+email.split('@')[0].toUpperCase();lb.style.color='#22a55a';lb.style.borderColor='#22a55a';}
+      },1000);
+    });
+    document.getElementById('loRegForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const name=document.getElementById('loRName').value.trim();
+      const email=document.getElementById('loREmail').value.trim();
+      const phone=document.getElementById('loRPhone').value.trim();
+      const pass=document.getElementById('loRPass').value;
+      const err=document.getElementById('loRegErr');
+      const ok=document.getElementById('loRegOk');
+      const btn=document.getElementById('loRegBtn');
+      err.textContent='';ok.textContent='';
+      if(!name){err.textContent='Enter your name.';return;}
+      if(!email||!/\S+@\S+\.\S+/.test(email)){err.textContent='Enter a valid email.';return;}
+      if(!phone){err.textContent='Enter phone number.';return;}
+      if(pass.length<6){err.textContent='Password min 6 characters.';return;}
+      btn.disabled=true;btn.textContent='Creating...';
+      setTimeout(()=>{btn.disabled=false;btn.innerHTML='CREATE ACCOUNT &rarr;';ok.textContent='✓ Account created! Please sign in.';setTimeout(()=>loSwitch('signin'),1500);},1200);
+    });
+  })();
+  </script>
+
+  <!-- Login Required Dialog -->
+  <div id="loginRequired" class="lr-overlay">
+    <div class="lr-box">
+      <div class="lr-icon">🔒</div>
+      <h3>Login Required</h3>
+      <p>You need to login before adding</p>
+      <p class="lr-product" id="cartProductName"></p>
+      <div class="lr-btns">
+        <button id="loginRequiredCancel" class="lr-cancel">Cancel</button>
+        <button id="loginRequiredOk" class="lr-ok">LOGIN NOW</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Toast -->
+  <div id="cartToast" class="cart-toast"></div>
+
+  <style>
+    .lr-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    .lr-overlay.show { display: flex; }
+    .lr-box {
+      background: #fff;
+      max-width: 380px; width: 90%;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-top: 4px solid #c8a96e;
+      animation: popIn 0.3s ease both;
+    }
+    .lr-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .lr-box h3 { font-size: 1.2rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem; }
+    .lr-box p  { color: #888; font-size: 0.88rem; margin-bottom: 0.3rem; }
+    .lr-product { color: #c8a96e !important; font-weight: 600 !important; font-size: 0.95rem !important; margin-bottom: 1.8rem !important; }
+    .lr-btns { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+    .lr-cancel {
+      flex: 1; padding: 0.75rem;
+      border: 1.5px solid #ddd; background: #fff;
+      font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; color: #555;
+      transition: border-color 0.2s;
+    }
+    .lr-cancel:hover { border-color: #c8a96e; color: #c8a96e; }
+    .lr-ok {
+      flex: 1; padding: 0.75rem;
+      border: none; background: #c8a96e; color: #fff;
+      font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; letter-spacing: 0.06em;
+      transition: background 0.2s;
+    }
+    .lr-ok:hover { background: #b8944e; }
+    .cart-toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: #1a1a1a; color: #fff;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.85rem; font-weight: 600;
+      z-index: 9999; border-left: 4px solid #c8a96e;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.4s, transform 0.4s;
+      pointer-events: none;
+    }
+    .cart-toast.show { opacity: 1; transform: translateY(0); }
+    @keyframes popIn { from { opacity:0; transform:scale(0.88); } to { opacity:1; transform:scale(1); } }
+    .atc-btn {
+      width: 100%; margin-top: 0.8rem;
+      background: #1a1a1a; color: #fff;
+      border: none; padding: 0.62rem 0;
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.08em; cursor: pointer;
+      font-family: inherit; transition: background 0.2s;
+    }
+    .atc-btn:hover { background: #c8a96e; }
+  </style>
+
+  <div class="page-hero">
+    <h1 data-animate="fade-up">Our Products</h1>
+    <p data-animate="fade-up" data-delay="100">Steel · Cement · Tiles · Marble</p>
+  </div>
+
+  <section class="products-section">
+
+    <div id="steel">
+      <h2 class="category-title" data-animate="fade-right">Steel</h2>
+      <div class="product-grid">
+        <div class="product-card" data-animate="fade-up" data-delay="0"><div class="card-thumb">🔩</div><div class="card-body"><h3>Steel Frame A1</h3><p>High-strength structural steel for framing.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="50"><div class="card-thumb">🏗️</div><div class="card-body"><h3>Steel Beam B2</h3><p>Robust beam for large-scale construction.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="100"><div class="card-thumb">🔧</div><div class="card-body"><h3>Steel Pipe C3</h3><p>Corrosion-resistant pipe for plumbing.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="150"><div class="card-thumb">📦</div><div class="card-body"><h3>Steel Sheet D4</h3><p>Flat sheet for panels and facades.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="200"><div class="card-thumb">⚙️</div><div class="card-body"><h3>Steel Rod E5</h3><p>Reinforcement rod for RCC work.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="250"><div class="card-thumb">🔩</div><div class="card-body"><h3>Steel Plate F6</h3><p>Heavy-duty plate for industrial use.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="300"><div class="card-thumb">📐</div><div class="card-body"><h3>Steel Angle G7</h3><p>L-shaped angle for structural support.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="350"><div class="card-thumb">🏗️</div><div class="card-body"><h3>Steel Channel H8</h3><p>U-channel profile for frameworks.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="400"><div class="card-thumb">🌀</div><div class="card-body"><h3>Steel Coil I9</h3><p>Coiled sheet for fabrication.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="450"><div class="card-thumb">🔲</div><div class="card-body"><h3>Steel Mesh J10</h3><p>Welded mesh for reinforcement.</p></div></div>
+      </div>
+    </div>
+
+    <div id="cement">
+      <h2 class="category-title" data-animate="fade-right">Cement</h2>
+      <div class="product-grid">
+        <div class="product-card" data-animate="fade-up" data-delay="0"><div class="card-thumb" style="background:linear-gradient(135deg,#d0cdc8,#b8b4ae)">🏛️</div><div class="card-body"><h3>Cement C-100</h3><p>Fine-grained, fast-setting cement.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="50"><div class="card-thumb" style="background:linear-gradient(135deg,#d0cdc8,#b8b4ae)">🏛️</div><div class="card-body"><h3>Cement C-200</h3><p>High-strength ordinary Portland cement.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="100"><div class="card-thumb" style="background:linear-gradient(135deg,#d0cdc8,#b8b4ae)">🏛️</div><div class="card-body"><h3>Cement C-300</h3><p>Low-heat cement for massive structures.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="150"><div class="card-thumb" style="background:linear-gradient(135deg,#d0cdc8,#b8b4ae)">🏛️</div><div class="card-body"><h3>Cement C-400</h3><p>Rapid-hardening cement.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="200"><div class="card-thumb" style="background:linear-gradient(135deg,#f5f5f0,#e0e0da)">⬜</div><div class="card-body"><h3>White Cement C-500</h3><p>White cement for aesthetic finishes.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="250"><div class="card-thumb" style="background:linear-gradient(135deg,#d0cdc8,#b8b4ae)">🏛️</div><div class="card-body"><h3>Cement C-600</h3><p>Sulphate-resistant cement.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="300"><div class="card-thumb" style="background:linear-gradient(135deg,#d0cdc8,#b8b4ae)">🏛️</div><div class="card-body"><h3>Cement C-700</h3><p>Low-alkali cement mix.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="350"><div class="card-thumb" style="background:linear-gradient(135deg,#d0cdc8,#b8b4ae)">🏛️</div><div class="card-body"><h3>Cement C-800</h3><p>High early-strength cement.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="400"><div class="card-thumb" style="background:linear-gradient(135deg,#d0cdc8,#b8b4ae)">🏛️</div><div class="card-body"><h3>Cement C-900</h3><p>Low-density cement for precast.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="450"><div class="card-thumb" style="background:linear-gradient(135deg,#d0cdc8,#b8b4ae)">🏛️</div><div class="card-body"><h3>Cement C-1000</h3><p>High-solids structural cement.</p></div></div>
+      </div>
+    </div>
+
+    <div id="tiles">
+      <h2 class="category-title" data-animate="fade-right">Tiles</h2>
+      <div class="product-grid">
+        <div class="product-card" data-animate="fade-up" data-delay="0"><div class="card-thumb" style="background:linear-gradient(135deg,#e8e4de,#d8d2c8)">🟫</div><div class="card-body"><h3>Porcelain Tile P-01</h3><p>Glossy finish, slip-resistant surface.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="50"><div class="card-thumb" style="background:linear-gradient(135deg,#c8c4be,#b0ada8)">⬜</div><div class="card-body"><h3>Ceramic Tile C-02</h3><p>Matte surface for wall applications.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="100"><div class="card-thumb" style="background:linear-gradient(135deg,#d8d0c0,#c0b8a0)">🪨</div><div class="card-body"><h3>Stone-Effect Tile S-03</h3><p>Natural stone look with high durability.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="150"><div class="card-thumb" style="background:linear-gradient(135deg,#c87941,#a85e28)">🟤</div><div class="card-body"><h3>Terracotta Tile T-04</h3><p>Warm earthy tones for rustic spaces.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="200"><div class="card-thumb" style="background:repeating-linear-gradient(45deg,#999,#999 4px,#bbb 4px,#bbb 8px)">🔳</div><div class="card-body"><h3>Mosaic Tile M-05</h3><p>Small format for creative patterns.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="250"><div class="card-thumb" style="background:linear-gradient(135deg,#e0e8f0,#c8d4e0)">🔵</div><div class="card-body"><h3>Glazed Tile G-06</h3><p>High-gloss finish for modern interiors.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="300"><div class="card-thumb" style="background:linear-gradient(135deg,#888,#666)">⬛</div><div class="card-body"><h3>Quarry Tile Q-07</h3><p>Rough surface ideal for outdoor use.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="350"><div class="card-thumb" style="background:linear-gradient(135deg,#c0c8d0,#909aa8)">✨</div><div class="card-body"><h3>Metallic Tile M-08</h3><p>Shimmering metallic effect tiles.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="400"><div class="card-thumb" style="background:linear-gradient(135deg,#f0ece4,#e0d8c8)">⬡</div><div class="card-body"><h3>Hexagonal Tile H-09</h3><p>Geometric hex pattern for floors.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="450"><div class="card-thumb" style="background:repeating-linear-gradient(90deg,#c8a06a,#c8a06a 3px,#e8d8b8 3px,#e8d8b8 18px)">🪵</div><div class="card-body"><h3>Wood-Look Tile W-10</h3><p>Imitation wood grain texture.</p></div></div>
+      </div>
+    </div>
+
+    <div id="marble">
+      <h2 class="category-title" data-animate="fade-right">Marble</h2>
+      <div class="product-grid">
+        <div class="product-card" data-animate="fade-up" data-delay="0"><div class="card-thumb" style="background:linear-gradient(135deg,#f5f2ee,#e8e2d8)">🪨</div><div class="card-body"><h3>Marble Slab M-A</h3><p>Polished white marble with natural veining.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="50"><div class="card-thumb" style="background:linear-gradient(135deg,#e8e0d0,#d8cec0)">🪨</div><div class="card-body"><h3>Marble Tile M-B</h3><p>High-gloss polished marble tile.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="100"><div class="card-thumb" style="background:linear-gradient(135deg,#d8d0c0,#c8bea8)">🧱</div><div class="card-body"><h3>Marble Block M-C</h3><p>Raw block for custom cutting projects.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="150"><div class="card-thumb" style="background:linear-gradient(135deg,#f0ece4,#e0d8c8)">📋</div><div class="card-body"><h3>Marble Sheet M-D</h3><p>Thin sheet for wall cladding.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="200"><div class="card-thumb" style="background:linear-gradient(135deg,#e8e4de,#d8d2c8)">🍽️</div><div class="card-body"><h3>Marble Countertop M-E</h3><p>Elegant kitchen countertop surface.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="250"><div class="card-thumb" style="background:linear-gradient(135deg,#f5f2ee,#e0dbd0)">🪜</div><div class="card-body"><h3>Marble Staircase M-F</h3><p>Polished stair treads with fine finish.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="300"><div class="card-thumb" style="background:linear-gradient(135deg,#ece8e0,#dcd4c4)">🏠</div><div class="card-body"><h3>Marble Floor M-G</h3><p>Large format floor slabs for grand spaces.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="350"><div class="card-thumb" style="background:linear-gradient(135deg,#f0ece4,#ddd8d0)">🚿</div><div class="card-body"><h3>Marble Sink M-H</h3><p>Integrated marble bathroom sink.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="400"><div class="card-thumb" style="background:linear-gradient(135deg,#e8e4de,#d8d2c8)">🍳</div><div class="card-body"><h3>Marble Backsplash M-I</h3><p>Premium kitchen backsplash panels.</p></div></div>
+        <div class="product-card" data-animate="fade-up" data-delay="450"><div class="card-thumb" style="background:linear-gradient(135deg,#f5f2ee,#e8e4de)">🗿</div><div class="card-body"><h3>Marble Sculpture M-J</h3><p>Decorative marble art for interiors.</p></div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="contact-cta" data-animate="fade-up">
+    <h2>Need Help Choosing?</h2>
+    <p>Our experts will guide you to the perfect material for your project.</p>
+    <a href="index.html#contact" class="cta-btn">Talk to an Expert</a>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="logo-wrapper small"><div class="logo-icon"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 21V9h6v12"></path></svg></div><div class="logo-text"><span class="logo-main">RANNADE</span><span class="logo-sub">BUILDMART</span></div></div>
+        <p>Premium building materials for every space.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <a href="#steel">Steel</a>
+        <a href="#cement">Cement</a>
+        <a href="#tiles">Tiles</a>
+        <a href="#marble">Marble</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>info@rannadebuildmart.com</p>
+        <p>+91 98765 43210</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Rannade Buildmart – All Rights Reserved.</p></div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+  <script>
+    // Add to Cart with login check
+    function addToCart(name) {
+      const user = sessionStorage.getItem('rb_user');
+      if (user) {
+        showToast(name);
+      } else {
+        document.getElementById('cartProductName').textContent = '"' + name + '"';
+        document.getElementById('loginRequired').classList.add('show');
+      }
+    }
+
+    function showToast(name) {
+      const t = document.getElementById('cartToast');
+      t.textContent = '✓ "' + name + '" added to cart!';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    document.getElementById('loginRequiredCancel').onclick = () => {
+      document.getElementById('loginRequired').classList.remove('show');
+    };
+    document.getElementById('loginRequiredOk').onclick = () => {
+      document.getElementById('loginRequired').classList.remove('show');
+      window.location.href = 'login.html?redirect=products.html';
+    };
+
+    // Close on overlay click
+    document.getElementById('loginRequired').onclick = function(e) {
+      if (e.target === this) this.classList.remove('show');
+    };
+
+    // Inject Add to Cart button into every product card
+    document.querySelectorAll('.product-card').forEach(card => {
+      const name = card.querySelector('h3')?.textContent || 'Product';
+      const btn = document.createElement('button');
+      btn.className = 'atc-btn';
+      btn.textContent = '+ Add to Cart';
+      btn.onclick = () => addToCart(name);
+      card.querySelector('.card-body').appendChild(btn);
+    });
+  </script>
+</body>
+</html>

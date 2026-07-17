@@ -1,0 +1,206 @@
+/* ==============================
+   LOGIN MODAL - CLEAN REBUILD
+   ============================== */
+
+/* 1. Full-screen overlay — acts as the centering container */
+.login-modal-overlay {
+  position: fixed;
+  inset: 0;                        /* top/right/bottom/left: 0 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 1rem;
+}
+
+/* 2. Dark blurred backdrop — sits behind the card */
+.login-modal-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* 3. The white card — sits on top of the backdrop */
+.login-modal-content {
+  position: relative;           /* creates new stacking context */
+  z-index: 1;                   /* above the ::before pseudo-element */
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0,0,0,0.1);
+  border: 1px solid rgba(140, 120, 83, 0.2);
+  color: #1a1a1a;
+  animation: modalSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Close Button */
+.login-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(140, 120, 83, 0.1);
+  border: none;
+  font-size: 1rem;
+  color: #8c7853;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.login-modal-close:hover {
+  background: rgba(140, 120, 83, 0.25);
+  color: #1a1a1a;
+  transform: rotate(90deg);
+}
+
+/* Header */
+.login-modal-header {
+  text-align: center;
+  margin-bottom: 1.8rem;
+  padding-top: 0.5rem;
+}
+
+.login-modal-header h2 {
+  font-size: 1.7rem;
+  color: #1a1a1a;
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.login-modal-header p {
+  font-size: 0.88rem;
+  color: #777;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Error message */
+.login-modal-error {
+  background: #fff5f5;
+  border: 1px solid #ffcccc;
+  color: #cc0000;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+/* Form */
+.login-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.login-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.login-modal-field label {
+  font-weight: 700;
+  color: #8c7853;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.login-modal-field input {
+  padding: 0.75rem 0.2rem;
+  border: none;
+  border-bottom: 2px solid rgba(140, 120, 83, 0.25);
+  border-radius: 0;
+  font-size: 1rem;
+  background: transparent;
+  color: #1a1a1a;
+  transition: border-color 0.3s ease;
+  outline: none;
+}
+
+.login-modal-field input::placeholder {
+  color: #ccc;
+}
+
+.login-modal-field input:focus {
+  border-bottom-color: #8c7853;
+}
+
+/* Submit Button */
+.login-modal-submit {
+  background: #1a1a1a;
+  color: #ffffff;
+  border: 2px solid #1a1a1a;
+  padding: 0.9rem;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 0.5rem;
+}
+
+.login-modal-submit:hover:not(:disabled) {
+  background: transparent;
+  color: #8c7853;
+  border-color: #8c7853;
+}
+
+.login-modal-submit:disabled {
+  background: #aaa;
+  border-color: #aaa;
+  cursor: not-allowed;
+}
+
+/* Switch mode */
+.login-modal-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.switch-link-btn {
+  background: none;
+  border: none;
+  color: #8c7853;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.switch-link-btn:hover {
+  color: #1a1a1a;
+}
